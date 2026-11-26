@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Gestion des tâches</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header><div class="logo">✓</div><div><h1>TaskFlow</h1><p>Organisez vos journées, une tâche à la fois.</p></div></header>
+    <section class="stats"><div><span>Total</span><strong id="total">0</strong></div><div><span>Terminées</span><strong id="done">0</strong></div><div><span>À faire</span><strong id="todo">0</strong></div></section>
+    <section class="panel"><h2>Ajouter une tâche</h2><form id="task-form"><input id="title" placeholder="Titre de la tâche..." required maxlength="200"><textarea id="description" placeholder="Description (facultative)"></textarea><button type="submit">＋ Ajouter</button></form></section>
+    <section class="tasks"><div class="task-heading"><h2>Mes tâches</h2><select id="filter"><option value="all">Toutes</option><option value="todo">À faire</option><option value="done">Terminées</option></select></div><div id="task-list"></div><p id="empty" class="empty">Aucune tâche pour le moment. Ajoutez-en une !</p></section>
+    <footer>TaskFlow · Frontend + FastAPI + MySQL + Docker</footer>
+  </main><script src="app.js"></script>
+</body></html>
