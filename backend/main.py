@@ -3,9 +3,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from database import Base, engine, get_db
 from models import Task
+from prometheus_fastapi_instrumentator import Instrumentator
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="Task Manager API", version="1.0.0")
+
+Instrumentator().instrument(app).expose(app)
 
 class TaskCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)

@@ -6,3 +6,4 @@ cryptography
 pytest
 httpx
 
+prometheus-fastapi-instrumentator

@@ -1,15 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskFlow | Gestion des tâches</title><link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Pro | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <main class="app">
-    <header><div class="logo">✓</div><div><h1>TaskFlow</h1><p>Organisez vos journées, une tâche à la fois.</p></div></header>
-    <section class="stats"><div><span>Total</span><strong id="total">0</strong></div><div><span>Terminées</span><strong id="done">0</strong></div><div><span>À faire</span><strong id="todo">0</strong></div></section>
-    <section class="panel"><h2>Ajouter une tâche</h2><form id="task-form"><input id="title" placeholder="Titre de la tâche..." required maxlength="200"><textarea id="description" placeholder="Description (facultative)"></textarea><button type="submit">＋ Ajouter</button></form></section>
-    <section class="tasks"><div class="task-heading"><h2>Mes tâches</h2><select id="filter"><option value="all">Toutes</option><option value="todo">À faire</option><option value="done">Terminées</option></select></div><div id="task-list"></div><p id="empty" class="empty">Aucune tâche pour le moment. Ajoutez-en une !</p></section>
-    <footer>TaskFlow · Frontend + FastAPI + MySQL + Docker</footer>
-  </main><script src="app.js"></script>
-</body></html>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">✓</div>
+        <div>
+          <h1>TaskFlow <span>Pro</span></h1>
+          <p>Votre espace intelligent de gestion des tâches</p>
+        </div>
+      </div>
+      <button id="refresh-btn" class="refresh-btn">↻ Actualiser</button>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">TABLEAU DE BORD</p>
+        <h2>Bonjour ! 👋</h2>
+        <p>Suivez votre productivité et organisez votre travail.</p>
+      </div>
+      <div class="welcome-icon">📊</div>
+    </section>
+
+    <!-- Statistiques -->
+    <section class="stats">
+      <article class="stat-card">
+        <div class="stat-icon pink">▤</div>
+        <span>Total des tâches</span>
+        <strong id="total">0</strong>
+        <small>Toutes vos tâches</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <span>Terminées</span>
+        <strong id="done">0</strong>
+        <small>Tâches accomplies</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon orange">◷</div>
+        <span>À faire</span>
+        <strong id="todo">0</strong>
+        <small>Tâches restantes</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon purple">％</div>
+        <span>Progression</span>
+        <strong id="percentage">0%</strong>
+        <small>Taux de réalisation</small>
+      </article>
+    </section>
+
+    <!-- Progression -->
+    <section class="panel progress-panel">
+      <div class="section-heading">
+        <div>
+          <h2>Progression globale</h2>
+          <p>Votre avancement dans les tâches</p>
+        </div>
+        <strong id="progress-label">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <!-- Graphiques -->
+    <section class="dashboard">
+      <div class="section-title">
+        <div>
+          <h2>Analyse et statistiques</h2>
+          <p>Visualisez votre activité</p>
+        </div>
+      </div>
+
+      <div class="charts">
+        <article class="chart-card">
+          <h3>Répartition des tâches</h3>
+          <p>Terminées et tâches restantes</p>
+          <div class="chart-container">
+            <canvas id="tasksChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Vue générale</h3>
+          <p>Comparaison des tâches</p>
+          <div class="chart-container">
+            <canvas id="barChart"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ajouter une tâche -->
+    <section class="panel add-panel">
+      <div class="section-title">
+        <div>
+          <h2>＋ Ajouter une tâche</h2>
+          <p>Ajoutez une nouvelle tâche à votre liste</p>
+        </div>
+      </div>
+
+      <form id="task-form">
+        <input id="title" placeholder="Titre de la tâche..." required maxlength="200">
+        <textarea id="description" placeholder="Description (facultative)"></textarea>
+        <button type="submit" class="primary-btn">＋ Ajouter la tâche</button>
+      </form>
+    </section>
+
+    <!-- Liste des tâches -->
+    <section class="panel tasks-panel">
+      <div class="section-title task-heading">
+        <div>
+          <h2>Mes tâches</h2>
+          <p>Recherchez et gérez vos tâches</p>
+        </div>
+        <span class="task-counter" id="task-counter">0 tâche</span>
+      </div>
+
+      <div class="task-tools">
+        <input id="search" type="search" placeholder="⌕ Rechercher une tâche...">
+
+        <select id="filter">
+          <option value="all">Toutes les tâches</option>
+          <option value="todo">À faire</option>
+          <option value="done">Terminées</option>
+        </select>
+      </div>
+
+      <div id="task-list"></div>
+      <p id="empty" class="empty">Aucune tâche pour le moment. Ajoutez-en une !</p>
+    </section>
+
+    <footer>
+      <strong>TaskFlow Pro</strong>
+      <span>Frontend · FastAPI · MySQL · Docker</span>
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
